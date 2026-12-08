@@ -1,112 +1,70 @@
-import {
-  TAROT_CARD_HIGH_PRIESTESS,
-  TAROT_CARD_SIX_SWORDS,
-  TAROT_CARD_STAR,
-  TAROT_CARD_TWO_PENTACLES,
-  type SiteAsset,
-} from "@/lib/assets";
+import { TAROT_CELESTIAL_ALTAR } from "@/lib/assets";
 
-export interface TarotArchetypeCard {
-  readonly id: string;
-  readonly numeral: string;
-  readonly name: string;
-  readonly arcana: string;
-  readonly image: SiteAsset;
-  readonly essence: string;
-  readonly reflectionImpact: string;
-  readonly promptQuestion: string;
-}
-
-export interface TarotImpactPillar {
-  readonly number: string;
-  readonly title: string;
+export interface TarotHelpBenefit {
+  readonly label: string;
   readonly description: string;
 }
 
 export const TAROT_GUIDE = {
   eyebrow: "Understanding Tarot",
-  heading: "What tarot cards are",
+  heading: "How Does Tarot Help You?",
+  image: TAROT_CELESTIAL_ALTAR,
   introParagraphs: [
-    "Tarot is a traditional 78-card deck of symbolic imagery used for personal reflection rather than superstition or guaranteed prediction.",
-    "The deck has two parts: 22 Major Arcana cards representing meaningful life chapters and inner lessons, and 56 Minor Arcana cards across four everyday suits—Cups (feelings and relationships), Wands (energy and initiative), Swords (thoughts and clarity), and Pentacles (work, stability, and practical care).",
+    "Sometimes, life doesn’t give us clear answers. Tarot helps us pause, reflect and find clarity within ourselves.",
+    "Tarot is much more than a deck of cards. It is a powerful tool for self-exploration, intuitive guidance and understanding the different situations and patterns unfolding in our lives.",
+    "Through Tarot, we explore the energies surrounding a situation, recognise emotional patterns, understand challenges and discover possibilities that may not have been visible to us before.",
   ],
-  impactHeading: "How tarot impacts us",
-  impactLead:
-    "In a calm consultation with Archana Mahajan, laying out the cards slows down mental noise and turns an overwhelming situation into themes you can examine thoughtfully.",
-  impactPillars: [
+  benefitsHeading: "How Can Tarot Help You?",
+  benefits: [
     {
-      number: "01",
-      title: "Creates space to pause",
+      label: "Gain Clarity",
       description:
-        "Stepping into a quiet conversation gives your mind permission to settle before making an emotional or rushed decision.",
+        "Understand confusing situations and look at them from a fresh perspective.",
     },
     {
-      number: "02",
-      title: "Mirrors unspoken patterns",
+      label: "Understand Relationships",
       description:
-        "Symbolic imagery brings recurring habits, hesitations, and genuine priorities to the surface where you can see them clearly.",
+        "Explore relationship dynamics, emotional connections and recurring patterns.",
     },
     {
-      number: "03",
-      title: "Opens fresh perspective",
+      label: "Discover Yourself",
       description:
-        "Looking at a dilemma from a visual story helps widen your viewpoint beyond fear-based assumptions or binary choices.",
+        "Recognise your strengths, fears, hidden potential and areas that need attention.",
     },
     {
-      number: "04",
-      title: "Strengthens personal agency",
+      label: "Navigate Career & Finances",
       description:
-        "Good guidance never removes your freedom—it supports clear thinking while leaving every choice firmly in your hands.",
-    },
-  ] satisfies readonly TarotImpactPillar[],
-  showcaseCards: [
-    {
-      id: "the-star",
-      numeral: "XVII",
-      name: "The Star",
-      arcana: "Major Arcana",
-      image: TAROT_CARD_STAR,
-      essence: "Renewal, composure, and steady hope after a demanding season.",
-      reflectionImpact:
-        "Invites you to release pressure and recognise where quiet consistency is already restoring confidence.",
-      promptQuestion:
-        "What becomes simpler if you trust your next small step rather than forcing a sudden outcome?",
+        "Reflect on professional challenges, opportunities and possible directions.",
     },
     {
-      id: "high-priestess",
-      numeral: "II",
-      name: "The High Priestess",
-      arcana: "Major Arcana",
-      image: TAROT_CARD_HIGH_PRIESTESS,
-      essence: "Listening deeply and honouring quiet discernment before speaking or acting.",
-      reflectionImpact:
-        "Encourages you to notice what you already sense beneath outside opinions and external urgency.",
-      promptQuestion:
-        "Where might stillness give you a clearer answer than asking five more voices?",
+      label: "Emotional Healing",
+      description:
+        "Become more aware of unresolved emotions, inner conflicts and personal needs.",
     },
     {
-      id: "two-of-pentacles",
-      numeral: "II",
-      name: "Two of Pentacles",
-      arcana: "Minor Arcana · Earth",
-      image: TAROT_CARD_TWO_PENTACLES,
-      essence: "Practical balance while juggling work, family commitments, and personal energy.",
-      reflectionImpact:
-        "Highlights what deserves real priority today and what can be simplified without guilt.",
-      promptQuestion:
-        "Which responsibility truly matters right now, and which expectation can you lighten?",
+      label: "Make Conscious Decisions",
+      description:
+        "Explore different possibilities and approach important life choices with greater awareness.",
     },
     {
-      id: "six-of-swords",
-      numeral: "VI",
-      name: "Six of Swords",
-      arcana: "Minor Arcana · Air",
-      image: TAROT_CARD_SIX_SWORDS,
-      essence: "Transitioning gently from mental clutter toward calmer perspective.",
-      reflectionImpact:
-        "Helps frame a turning point as steady movement forward rather than leaving everything behind overnight.",
-      promptQuestion:
-        "What outlook or habit are you ready to leave on the shore as you move ahead?",
+      label: "Personal Growth",
+      description:
+        "Identify limiting beliefs and discover opportunities for positive change.",
     },
-  ] satisfies readonly TarotArchetypeCard[],
+  ] satisfies readonly TarotHelpBenefit[],
+  guidanceNotFate: {
+    heading: "Tarot Is Guidance, Not Fate",
+    paragraphs: [
+      "Tarot does not take away your free will or make decisions on your behalf. It offers insights, encourages self-reflection and helps you become more conscious of your choices.",
+      "Your future is not simply something that happens to you; it is also shaped by the choices you make today.",
+    ],
+  },
+  journeyWithin: {
+    heading: "Begin Your Journey Within",
+    paragraphs: [
+      "At The Ultimate Path, every Tarot session is approached with compassion, understanding and confidentiality. Our intention is to help you find clarity, reconnect with your inner wisdom and move forward with greater confidence and awareness.",
+      "Because sometimes, the answers you are searching for begin with understanding yourself.",
+    ],
+    closingLine: "The Ultimate Path – Discover Yourself. Heal Within. Transform Your Life.",
+  },
 } as const;

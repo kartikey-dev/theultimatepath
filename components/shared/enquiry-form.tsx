@@ -2,13 +2,21 @@
 
 import { useState, type FormEvent } from "react";
 import { ArcanaEmblem } from "@/components/graphics/arcana-emblem";
+import { AestheticCardBackdrop } from "@/components/shared/aesthetic-card-backdrop";
+import { CARD_BG_CARINA_CLIFFS, CARD_BG_CELESTIAL_MOON } from "@/lib/assets";
 import {
   CONSULTATION_THEMES,
   PREFERRED_CONTACT_MODES,
   validateEnquiryInput,
   type EnquiryValidationResult,
 } from "@/lib/enquiry";
-import { PHONE_CONTACTS } from "@/lib/site-config";
+import {
+  getPhoneCtaHref,
+  getPhoneCtaLabel,
+  isExternalPhoneCta,
+  PHONE_CONTACTS,
+  SITE_CONFIG,
+} from "@/lib/site-config";
 
 interface ConsultationEnquiryFormProps {
   idPrefix?: string;
@@ -84,7 +92,7 @@ export function ConsultationEnquiryForm({
         } else {
           setServerError(
             payload.error ||
-              "Unable to submit right now. Please call Archana directly using the numbers below.",
+              "Unable to submit right now. Please reach Archana directly using the numbers below.",
           );
         }
         return;
@@ -97,7 +105,7 @@ export function ConsultationEnquiryForm({
       setConsent(false);
     } catch {
       setServerError(
-        "Unable to send right now. Please call Archana directly at +91 90769 77905 or +91 80526 23615.",
+        "Unable to send right now. Please reach Archana directly at +91 90769 77905 or +91 80526 23615.",
       );
     } finally {
       setIsSubmitting(false);
@@ -115,33 +123,70 @@ export function ConsultationEnquiryForm({
           confirmed directly with Archana Mahajan when she replies.
         </p>
 
-        <div className="surface-card enquiry-direct-box">
-          <div className="surface-card__top">
-            <span className="surface-card__index">Prefer to speak directly?</span>
-            <ArcanaEmblem variant="moon" />
-          </div>
-          <p>You are always welcome to call Archana directly:</p>
-          <div className="enquiry-direct-box__phones">
-            {PHONE_CONTACTS.map((phone) => (
-              <a key={phone.id} href={phone.href} className="inline-link">
-                Call {phone.display}
+        <div className="surface-card surface-card--aesthetic enquiry-direct-box">
+          <AestheticCardBackdrop backdrop={CARD_BG_CELESTIAL_MOON} />
+          <div className="aesthetic-card__body">
+            <div className="surface-card__top">
+              <span className="surface-card__index">Prefer to speak directly?</span>
+              <ArcanaEmblem variant="moon" />
+            </div>
+            <p>
+              You are always welcome to reach Archana directly via phone or
+              email:
+            </p>
+            <div className="enquiry-direct-box__phones">
+              {PHONE_CONTACTS.map((phone) => {
+                const external = isExternalPhoneCta(phone);
+                return (
+                  <a
+                    key={phone.id}
+                    href={getPhoneCtaHref(phone)}
+                    className="inline-link"
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                  >
+                    {getPhoneCtaLabel(phone)}
+                  </a>
+                );
+              })}
+              <a href={SITE_CONFIG.emailHref} className="inline-link">
+                {SITE_CONFIG.publicEmail}
               </a>
-            ))}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="surface-card enquiry-form-card">
-        {submittedRef ? (
+      <div className="surface-card surface-card--aesthetic enquiry-form-card">
+        <AestheticCardBackdrop backdrop={CARD_BG_CARINA_CLIFFS} />
+        <div className="aesthetic-card__body">
+          {submittedRef ? (
           <div className="form-success" role="status">
             <span className="surface-card__index">Enquiry received</span>
             <h3>Thank you for reaching out</h3>
             <p>
               Your consultation enquiry has been noted with reference{" "}
               <strong>{submittedRef}</strong>. For immediate scheduling, you can
-              also call{" "}
-              <a href={PHONE_CONTACTS[0].href} className="inline-link">
-                {PHONE_CONTACTS[0].display}
+              also reach{" "}
+              <a
+                href={getPhoneCtaHref(PHONE_CONTACTS[0])}
+                className="inline-link"
+                target={isExternalPhoneCta(PHONE_CONTACTS[0]) ? "_blank" : undefined}
+                rel={
+                  isExternalPhoneCta(PHONE_CONTACTS[0])
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+              >
+                {getPhoneCtaLabel(PHONE_CONTACTS[0])}
+              </a>
+              ,{" "}
+              <a href={PHONE_CONTACTS[1].href} className="inline-link">
+                {PHONE_CONTACTS[1].display}
+              </a>
+              , or email{" "}
+              <a href={SITE_CONFIG.emailHref} className="inline-link">
+                {SITE_CONFIG.publicEmail}
               </a>
               .
             </p>
@@ -347,7 +392,8 @@ export function ConsultationEnquiryForm({
               </button>
             </div>
           </form>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

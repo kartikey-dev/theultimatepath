@@ -1,60 +1,59 @@
+import { YouTubeEmbed } from "@next/third-parties/google";
 import Image from "next/image";
 import Link from "next/link";
-import { ArcanaEmblem } from "@/components/graphics/arcana-emblem";
 import { CelestialOrbit } from "@/components/graphics/celestial-orbit";
-import { TarotDivider } from "@/components/graphics/tarot-divider";
-import { LazyFacebookTimeline } from "@/components/media/lazy-facebook-timeline";
+import { FacebookPostCard } from "@/components/media/facebook-post-card";
 import { LazyPlaylist } from "@/components/media/lazy-playlist";
 import { LazyVideo } from "@/components/media/lazy-video";
 import { SocialCard } from "@/components/media/social-card";
-import { Disclaimer } from "@/components/shared/disclaimer";
+import { AestheticCardBackdrop } from "@/components/shared/aesthetic-card-backdrop";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { ARCHANA_CONSULTATION_DESK } from "@/lib/assets";
 import {
-  CURATED_FACEBOOK_POSTS,
+  CARD_BG_GOLDEN_NEBULA,
+  OFFICIAL_LOGO,
+  getCardBackdrop,
+} from "@/lib/assets";
+import {
   CURATED_INSTAGRAM_POSTS,
   FEATURED_PODCAST,
   YOUTUBE_UPLOADS_PLAYLIST,
   type InstagramItem,
 } from "@/lib/media";
 import { SOCIAL_PROFILES } from "@/lib/site-config";
-import type { FacebookFeedPost, YouTubeFeedItem } from "@/lib/social-feeds";
+import {
+  PUBLIC_INDIVIDUAL_FACEBOOK_POSTS,
+  type FacebookFeedPost,
+  type YouTubeFeedItem,
+} from "@/lib/social-feeds";
 
 interface MediaHubContentProps {
-  youtubeVideos: readonly YouTubeFeedItem[];
-  instagramItems: readonly InstagramItem[];
-  facebookPosts: readonly FacebookFeedPost[];
+  youtubeVideos?: readonly YouTubeFeedItem[];
+  instagramItems?: readonly InstagramItem[];
+  facebookPosts?: readonly FacebookFeedPost[];
 }
 
 const EMBLEMS = ["star", "moon", "sun", "leaf"] as const;
 
 export function MediaHubContent({
-  youtubeVideos,
-  instagramItems,
-  facebookPosts,
+  youtubeVideos = [],
+  instagramItems = CURATED_INSTAGRAM_POSTS,
+  facebookPosts = [],
 }: MediaHubContentProps) {
   const youtubeProfile = SOCIAL_PROFILES.find((p) => p.id === "youtube")!;
   const instagramProfile = SOCIAL_PROFILES.find((p) => p.id === "instagram")!;
   const fbBusiness = SOCIAL_PROFILES.find((p) => p.id === "facebook-business")!;
 
-  const displayedInstagram =
-    instagramItems.length > 0 ? instagramItems : CURATED_INSTAGRAM_POSTS;
+  const displayedInstagram = (
+    instagramItems.length > 0 ? instagramItems : CURATED_INSTAGRAM_POSTS
+  ).slice(0, 6);
 
-  const displayedFacebook: readonly FacebookFeedPost[] =
-    facebookPosts.length > 0
-      ? facebookPosts
-      : CURATED_FACEBOOK_POSTS.map((post) => ({
-          id: post.id,
-          title: post.title,
-          message: post.message,
-          createdLabel: post.createdLabel,
-          permalinkUrl: post.permalinkUrl,
-          thumbnailUrl: post.thumbnail.src,
-        }));
+  const displayedFacebook = (
+    facebookPosts.length > 0 ? facebookPosts : PUBLIC_INDIVIDUAL_FACEBOOK_POSTS
+  ).slice(0, 6);
 
   return (
     <>
-      <section className="editorial-band editorial-band--relative">
+      <section className="editorial-band editorial-band--ivory editorial-band--relative">
         <CelestialOrbit tone="paper" className="connect-orbit-bg" />
         <div className="container page-intro">
           <p className="eyebrow">Media &amp; Social</p>
@@ -119,29 +118,27 @@ export function MediaHubContent({
             </a>
           </div>
 
-          <div className="card-grid card-grid--two media-feed-grid">
-            {youtubeVideos.map((video, idx) => {
-              const thumbSrc =
-                video.thumbnailUrl ??
-                `https://i.ytimg.com/vi_webp/${video.videoId}/hqdefault.webp`;
-              return (
-                <article key={video.videoId} className="surface-card surface-card--media">
-                  <div className="media-card__thumb media-card__thumb--video">
-                    <Image
-                      src={thumbSrc}
-                      alt={`${video.title} — YouTube video thumbnail`}
-                      width={480}
-                      height={360}
-                      loading="lazy"
-                      sizes="(max-width: 720px) 92vw, 520px"
+          <div className="card-grid card-grid--three media-feed-grid">
+            {(youtubeVideos.length > 0 ? youtubeVideos : []).slice(0, 6).map((video, idx) => (
+              <article
+                key={video.videoId}
+                className="surface-card surface-card--media surface-card--aesthetic"
+              >
+                <AestheticCardBackdrop backdrop={getCardBackdrop(idx)} />
+                <div className="aesthetic-card__body">
+                  <div className="youtube-embed-stage">
+                    <YouTubeEmbed
+                      videoid={video.videoId}
+                      style="max-width: 100%;"
+                      playlabel={`Play ${video.title}`}
                     />
-                    <span className="media-card__badge-chip">YouTube</span>
                   </div>
                   <div className="surface-card__top">
                     <span className="surface-card__index">
-                      YouTube {video.publishedLabel ? `· ${video.publishedLabel}` : ""}
+                      {video.publishedLabel
+                        ? `YouTube · ${video.publishedLabel}`
+                        : "YouTube Upload"}
                     </span>
-                    <ArcanaEmblem variant={EMBLEMS[idx % EMBLEMS.length]} />
                   </div>
                   <h3>{video.title}</h3>
                   <p className="surface-card__meta">
@@ -151,12 +148,12 @@ export function MediaHubContent({
                       rel="noopener noreferrer"
                       className="inline-link"
                     >
-                      Watch video on YouTube <span aria-hidden="true">↗</span>
+                      Watch on YouTube <span aria-hidden="true">↗</span>
                     </a>
                   </p>
-                </article>
-              );
-            })}
+                </div>
+              </article>
+            ))}
           </div>
 
           <div className="media-player-box">
@@ -168,15 +165,14 @@ export function MediaHubContent({
         </div>
       </section>
 
-      <TarotDivider />
-
-      <section id="instagram" className="editorial-band">
+      <section id="instagram" className="editorial-band editorial-band--forest editorial-band--celestial">
+        <CelestialOrbit tone="night" className="podcast-orbit" />
         <div className="container">
           <div className="band-header">
             <SectionHeading
               eyebrow="Instagram"
               heading="Latest from Instagram."
-              lead="Curated reels and posts from @the_ultimate_path with optional click-to-load previews and direct profile links."
+              lead="Curated reels and posts from @the_ultimate_path with automatic embed loading and direct profile links."
             />
             <a
               href={instagramProfile.href}
@@ -194,21 +190,20 @@ export function MediaHubContent({
                 key={item.id}
                 item={item}
                 emblem={EMBLEMS[idx % EMBLEMS.length]}
+                backdropIndex={idx + 2}
               />
             ))}
           </div>
         </div>
       </section>
 
-      <TarotDivider />
-
       <section id="facebook" className="editorial-band editorial-band--ivory">
         <div className="container">
           <div className="band-header">
             <SectionHeading
-              eyebrow="Facebook · Business Page"
+              eyebrow="Facebook · Individual Posts"
               heading="Updates from Facebook."
-              lead="Latest posts and community updates from The Ultimate Path official Facebook Business Page, or load the live timeline preview."
+              lead="Actual public posts from The Ultimate Path Facebook Business Page rendered with real post copy, attached media, reactions, and direct Follow controls."
             />
             <a
               href={fbBusiness.href}
@@ -220,82 +215,59 @@ export function MediaHubContent({
             </a>
           </div>
 
-          <div className="card-grid card-grid--two media-feed-grid">
+          <div className="card-grid card-grid--three media-feed-grid">
             {displayedFacebook.map((post, idx) => (
-              <article key={post.id} className="surface-card surface-card--media">
-                <div className="media-card__thumb">
-                  <Image
-                    src={post.thumbnailUrl}
-                    alt={`${post.title} — The Ultimate Path Facebook post thumbnail`}
-                    width={960}
-                    height={640}
-                    loading="lazy"
-                    sizes="(max-width: 720px) 92vw, 520px"
-                  />
-                  <span className="media-card__badge-chip">Facebook Page</span>
-                </div>
-                <div className="surface-card__top">
-                  <span className="surface-card__index">
-                    The Ultimate Path {post.createdLabel ? `· ${post.createdLabel}` : ""}
-                  </span>
-                  <ArcanaEmblem variant={EMBLEMS[idx % EMBLEMS.length]} />
-                </div>
-                <h3>{post.title}</h3>
-                <p>{post.message}</p>
-                <p className="surface-card__meta">
-                  <a
-                    href={post.permalinkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-link"
-                  >
-                    View post on Facebook Page <span aria-hidden="true">↗</span>
-                  </a>
-                </p>
-              </article>
+              <FacebookPostCard
+                key={post.id}
+                post={post}
+                pageUrl={fbBusiness.href}
+                emblem={EMBLEMS[idx % EMBLEMS.length]}
+                backdropIndex={idx + 4}
+              />
             ))}
           </div>
 
-          <div className="card-grid card-grid--two">
-            <article className="surface-card surface-card--media">
-              <div className="media-card__thumb">
-                <Image
-                  src={ARCHANA_CONSULTATION_DESK.src}
-                  alt={ARCHANA_CONSULTATION_DESK.alt}
-                  width={ARCHANA_CONSULTATION_DESK.width}
-                  height={ARCHANA_CONSULTATION_DESK.height}
-                  loading="lazy"
-                  sizes="(max-width: 720px) 92vw, 480px"
-                />
-                <span className="media-card__badge-chip">Official Page</span>
+          <div className="media-player-box">
+            <article className="surface-card surface-card--media surface-card--aesthetic">
+              <AestheticCardBackdrop backdrop={CARD_BG_GOLDEN_NEBULA} />
+              <div className="aesthetic-card__body facebook-page-follow-card">
+                <div className="facebook-brand-emblem">
+                  <Image
+                    src={OFFICIAL_LOGO.src}
+                    alt={OFFICIAL_LOGO.alt}
+                    width={OFFICIAL_LOGO.width}
+                    height={OFFICIAL_LOGO.height}
+                    loading="lazy"
+                    sizes="120px"
+                  />
+                </div>
+                <div className="facebook-page-follow-card__copy">
+                  <span className="surface-card__index">Business Page</span>
+                  <h3>{fbBusiness.label}</h3>
+                  <p>
+                    Follow The Ultimate Path on Facebook for full-length
+                    tarot reflections, videos, and announcements shared directly
+                    from Archana Mahajan&apos;s official page.
+                  </p>
+                </div>
+                <p className="facebook-page-follow-card__cta">
+                  <a
+                    href={fbBusiness.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Follow on Facebook <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
               </div>
-              <div className="surface-card__top">
-                <span className="surface-card__index">Business Page</span>
-                <ArcanaEmblem variant="sun" />
-              </div>
-              <h3>{fbBusiness.label}</h3>
-              <p>
-                Official business updates, consultation notes, and announcements
-                from The Ultimate Path on Facebook.
-              </p>
-              <p className="surface-card__meta">
-                <a
-                  href={fbBusiness.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-link"
-                >
-                  Open {fbBusiness.label} <span aria-hidden="true">↗</span>
-                </a>
-              </p>
             </article>
-
-            <LazyFacebookTimeline pageUrl={fbBusiness.href} />
           </div>
         </div>
       </section>
 
-      <section className="editorial-band editorial-band--warm">
+      <section className="editorial-band editorial-band--forest editorial-band--celestial">
+        <CelestialOrbit tone="night" className="podcast-orbit" />
         <div className="container enquiry-banner">
           <div>
             <p className="eyebrow">Personal Consultation</p>
@@ -313,12 +285,6 @@ export function MediaHubContent({
               Connect with Archana
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="editorial-band">
-        <div className="container">
-          <Disclaimer />
         </div>
       </section>
     </>

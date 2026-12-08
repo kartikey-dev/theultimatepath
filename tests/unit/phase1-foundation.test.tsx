@@ -95,9 +95,11 @@ describe("Phase 1: Design system tokens and BrandWordmark", () => {
       "--color-paper",
       "--color-ivory",
       "--color-ink",
-      "--color-forest",
-      "--color-rose",
-      "--color-brass",
+      "--color-celestial-ink",
+      "--color-plum",
+      "--color-violet",
+      "--color-lotus",
+      "--color-gold",
       "--color-muted",
       "--color-line",
     ]) {
@@ -107,16 +109,29 @@ describe("Phase 1: Design system tokens and BrandWordmark", () => {
     expect(css).not.toContain("hero-stars");
   });
 
-  it("renders BrandWordmark with text and decorative SVG mark (no raster poster)", async () => {
+  it("renders BrandWordmark with only the official WebP logo image and no adjacent text", async () => {
     const { BrandWordmark } = await import(
       "@/components/brand/brand-wordmark"
     );
     const { container } = render(<BrandWordmark />);
-    expect(screen.getByText("The Ultimate Path")).toBeInTheDocument();
-    expect(screen.getByText(/by Archana Mahajan/i)).toBeInTheDocument();
-    expect(container.querySelector("img")).toBeNull();
-    const svg = container.querySelector("svg");
-    expect(svg).not.toBeNull();
-    expect(svg).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector(".brand-wordmark__text")).toBeNull();
+    expect(screen.queryByText("The Ultimate Path")).toBeNull();
+    expect(screen.queryByText(/by Archana Mahajan/i)).toBeNull();
+    const img = screen.getByRole("img", { name: /the ultimate path/i });
+    expect(img).toBeInTheDocument();
+    expect(img.getAttribute("src")).toContain("the-ultimate-path-logo.webp");
+  });
+
+  it("configures site favicon using the official WebP brand logo and removes app/icon.svg", async () => {
+    const { FAVICON_LOGO, ASSET_MANIFEST } = await import("@/lib/assets");
+    expect(FAVICON_LOGO.src).toBe("/images/brand/favicon-logo.webp");
+    expect(ASSET_MANIFEST).toContainEqual(FAVICON_LOGO);
+    expect(fs.existsSync(path.join(rootDir, "app/icon.svg"))).toBe(false);
+
+    const layoutSrc = fs.readFileSync(
+      path.join(rootDir, "app/layout.tsx"),
+      "utf8",
+    );
+    expect(layoutSrc).toContain("FAVICON_LOGO.src");
   });
 });

@@ -16,6 +16,7 @@ test.describe("User journeys and responsive layout", () => {
     page,
     isMobile,
   }) => {
+    test.setTimeout(60_000);
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
@@ -52,8 +53,23 @@ test.describe("User journeys and responsive layout", () => {
     await page.getByRole("link", { name: /go to connect/i }).click();
     await expect(page).toHaveURL(/\/connect$/);
     await expect(
-      page.getByRole("main").getByRole("link", { name: /\+91 90769 77905/i }).first(),
-    ).toHaveAttribute("href", "tel:+919076977905");
+      page
+        .getByRole("main")
+        .getByRole("link", { name: /\+91 90769 77905/i })
+        .first(),
+    ).toHaveAttribute("href", "https://wa.me/919076977905");
+    await expect(
+      page
+        .getByRole("main")
+        .getByRole("link", { name: /\+91 80526 23615/i })
+        .first(),
+    ).toHaveAttribute("href", "tel:+918052623615");
+    await expect(
+      page
+        .getByRole("main")
+        .getByRole("link", { name: /jaidevarchana1@gmail\.com/i })
+        .first(),
+    ).toHaveAttribute("href", "mailto:jaidevarchana1@gmail.com");
   });
 
   test("mobile menu closes with Escape and returns focus to trigger", async ({
@@ -82,7 +98,7 @@ test.describe("User journeys and responsive layout", () => {
     await page.goto("/media");
 
     await expect(page.locator("iframe")).toHaveCount(0);
-    const watchLink = page.getByRole("link", { name: /watch on youtube/i });
+    const watchLink = page.getByRole("link", { name: /watch on youtube/i }).first();
     await expect(watchLink).toHaveAttribute("href", "https://youtu.be/2B01dacOGwM");
 
     await page

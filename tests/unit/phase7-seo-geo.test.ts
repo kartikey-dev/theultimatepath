@@ -21,6 +21,8 @@ describe("Phase 7: Truthful structured data (JSON-LD)", () => {
     // Truthful attributes & WebP image only
     expect(String(business?.image)).toMatch(/\.webp$/);
     expect(business?.telephone).toEqual(["+91 90769 77905", "+91 80526 23615"]);
+    expect(business?.email).toBe("jaidevarchana1@gmail.com");
+    expect(person?.email).toBe("jaidevarchana1@gmail.com");
     expect(business?.openingHours).toBeUndefined();
     expect(business?.aggregateRating).toBeUndefined();
     expect(business?.priceRange).toBeUndefined();

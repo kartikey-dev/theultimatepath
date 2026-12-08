@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { BrandWordmark } from "@/components/brand/brand-wordmark";
 import {
+  getPhoneCtaHref,
+  getPhoneCtaLabel,
+  isExternalPhoneCta,
   NAV_ITEMS,
   PHONE_CONTACTS,
   SITE_CONFIG,
   SOCIAL_PROFILES,
-  TAROT_DISCLAIMER,
 } from "@/lib/site-config";
 
 export function SiteFooter() {
@@ -14,7 +16,7 @@ export function SiteFooter() {
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
           <Link href="/">
-            <BrandWordmark compact />
+            <BrandWordmark compact inverted />
           </Link>
           <p className="site-footer__summary">
             Personal tarot consultations with Archana Mahajan, creating calm
@@ -24,7 +26,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="site-footer__heading">Pages</h2>
+          <h2 className="site-footer__heading">Explore</h2>
           <ul className="site-footer__list">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
@@ -37,15 +39,27 @@ export function SiteFooter() {
         <div>
           <h2 className="site-footer__heading">Consultation Enquiries</h2>
           <ul className="site-footer__list">
-            {PHONE_CONTACTS.map((phone) => (
-              <li key={phone.id}>
-                <a href={phone.href}>Call {phone.display}</a>
-              </li>
-            ))}
+            {PHONE_CONTACTS.map((phone) => {
+              const external = isExternalPhoneCta(phone);
+              return (
+                <li key={phone.id}>
+                  <a
+                    href={getPhoneCtaHref(phone)}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                  >
+                    {getPhoneCtaLabel(phone)}
+                  </a>
+                </li>
+              );
+            })}
+            <li>
+              <a href={SITE_CONFIG.emailHref}>{SITE_CONFIG.publicEmail}</a>
+            </li>
           </ul>
           <p className="site-footer__note">
-            Please call or message via official social channels to discuss a
-            reading.
+            Please connect directly via phone, email, or official social channels
+            to discuss a reading.
           </p>
         </div>
 
@@ -67,16 +81,12 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="container site-footer__disclaimer">
-        <p>{TAROT_DISCLAIMER}</p>
-      </div>
-
       <div className="container site-footer__bottom">
         <p>
           © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.brandName} ·{" "}
           {SITE_CONFIG.practitionerName} ·{" "}
           <Link href="/privacy" className="inline-link">
-            Privacy
+            Privacy (Pending)
           </Link>{" "}
           ·{" "}
           <Link href="/disclaimer" className="inline-link">

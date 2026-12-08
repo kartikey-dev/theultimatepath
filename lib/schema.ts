@@ -23,6 +23,7 @@ export function buildSiteStructuredData(): JsonLdGraph {
         "@id": `${siteUrl}/#archana`,
         name: SITE_CONFIG.practitionerName,
         jobTitle: "Tarot reader",
+        email: SITE_CONFIG.publicEmail,
         image: `${siteUrl}${ARCHANA_PORTRAIT.src}`,
         worksFor: { "@id": `${siteUrl}/#business` },
         sameAs,
@@ -33,14 +34,16 @@ export function buildSiteStructuredData(): JsonLdGraph {
         name: SITE_CONFIG.brandName,
         url: siteUrl,
         description:
-          "Personal tarot consultations with Archana Mahajan on Gorakhnath Road, Gorakhpur, Uttar Pradesh.",
+          "Personal tarot consultations with Archana Mahajan at Gorakhnath, Gorakhpur - 273015, Uttar Pradesh.",
+        email: SITE_CONFIG.publicEmail,
         image: `${siteUrl}${ARCHANA_PORTRAIT.src}`,
         telephone: PHONE_CONTACTS.map((p) => p.display),
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Gorakhnath Road",
+          streetAddress: "Gorakhnath",
           addressLocality: "Gorakhpur",
           addressRegion: "Uttar Pradesh",
+          postalCode: "273015",
           addressCountry: "IN",
         },
         areaServed: {

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchanaStory } from "@/components/about/archana-story";
 import { ValuesGallery } from "@/components/about/values-gallery";
-import { Disclaimer } from "@/components/shared/disclaimer";
 
 export const metadata: Metadata = {
   title: "About Archana Mahajan — The Ultimate Path",
@@ -42,12 +41,6 @@ export default function AboutArchanaPage() {
               Connect with Archana
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="editorial-band">
-        <div className="container">
-          <Disclaimer />
         </div>
       </section>
     </>

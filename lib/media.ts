@@ -1,9 +1,8 @@
 import {
   ARCHANA_CONSULTATION_DESK,
-  ARCHANA_IN_SESSION,
-  ARCHANA_LIFESTYLE_PORTRAIT,
-  ARCHANA_READING_CARDS,
+  ARCHANA_PINK_SARI_READING,
   PODCAST_THUMBNAIL,
+  TAROT_CELESTIAL_ALTAR,
   TAROT_CRYSTALS,
   TAROT_READING,
   type SiteAsset,
@@ -27,7 +26,8 @@ export interface InstagramItem {
   readonly title: string;
   readonly summary: string;
   readonly url: string;
-  readonly thumbnail?: SiteAsset;
+  readonly mediaUrl?: string;
+  readonly timestampLabel?: string;
 }
 
 export const YOUTUBE_UPLOADS_PLAYLIST = "UUIrH67QojN-08VHLO_O-2yA";
@@ -53,7 +53,6 @@ export const CURATED_INSTAGRAM_POSTS: readonly InstagramItem[] = [
     title: "Tarot reflection reel",
     summary: "Short-form reflection shared on @the_ultimate_path.",
     url: "https://www.instagram.com/reel/DYWawFMvuto/",
-    thumbnail: ARCHANA_READING_CARDS,
   },
   {
     id: "DTMMy44j_zZ",
@@ -61,7 +60,6 @@ export const CURATED_INSTAGRAM_POSTS: readonly InstagramItem[] = [
     title: "Guided card perspective reel",
     summary: "Thoughtful perspective on navigating everyday questions.",
     url: "https://www.instagram.com/reel/DTMMy44j_zZ/",
-    thumbnail: PODCAST_THUMBNAIL,
   },
   {
     id: "Cy92IZ7gl7N",
@@ -69,7 +67,6 @@ export const CURATED_INSTAGRAM_POSTS: readonly InstagramItem[] = [
     title: "Tarot note from Archana",
     summary: "Curated post from The Ultimate Path on Instagram.",
     url: "https://www.instagram.com/p/Cy92IZ7gl7N/",
-    thumbnail: TAROT_READING,
   },
   {
     id: "Cy7P0yBgBMz",
@@ -77,7 +74,6 @@ export const CURATED_INSTAGRAM_POSTS: readonly InstagramItem[] = [
     title: "Reflections on the cards",
     summary: "Selected card insight shared with the Instagram community.",
     url: "https://www.instagram.com/p/Cy7P0yBgBMz/",
-    thumbnail: ARCHANA_CONSULTATION_DESK,
   },
   {
     id: "Cy5xIMRAlPH",
@@ -85,7 +81,6 @@ export const CURATED_INSTAGRAM_POSTS: readonly InstagramItem[] = [
     title: "Quiet clarity on Instagram",
     summary: "From Archana Mahajan's Instagram archive.",
     url: "https://www.instagram.com/p/Cy5xIMRAlPH/",
-    thumbnail: TAROT_CRYSTALS,
   },
   {
     id: "Cy5wi14gay1",
@@ -93,14 +88,8 @@ export const CURATED_INSTAGRAM_POSTS: readonly InstagramItem[] = [
     title: "The Ultimate Path community post",
     summary: "Selected post from @the_ultimate_path.",
     url: "https://www.instagram.com/p/Cy5wi14gay1/",
-    thumbnail: ARCHANA_IN_SESSION,
   },
 ];
-
-export const FACEBOOK_THUMBNAILS = {
-  business: ARCHANA_CONSULTATION_DESK,
-  personal: ARCHANA_LIFESTYLE_PORTRAIT,
-} as const;
 
 export interface CuratedFacebookPost {
   readonly id: string;
@@ -109,6 +98,11 @@ export interface CuratedFacebookPost {
   readonly createdLabel: string;
   readonly permalinkUrl: string;
   readonly thumbnail: SiteAsset;
+  readonly mediaType: "photo" | "video" | "link";
+  readonly attachedLink?: {
+    readonly label: string;
+    readonly url: string;
+  };
 }
 
 const ULTIMATE_PATH_FB_URL =
@@ -122,7 +116,8 @@ export const CURATED_FACEBOOK_POSTS: readonly CuratedFacebookPost[] = [
       "One-to-one personal tarot consultations at The Ultimate Path focus on attentive listening and calm perspective rather than hurried predictions.",
     createdLabel: "The Ultimate Path Page",
     permalinkUrl: ULTIMATE_PATH_FB_URL,
-    thumbnail: ARCHANA_READING_CARDS,
+    thumbnail: ARCHANA_PINK_SARI_READING,
+    mediaType: "photo",
   },
   {
     id: "tup-fb-podcast-feature",
@@ -132,6 +127,11 @@ export const CURATED_FACEBOOK_POSTS: readonly CuratedFacebookPost[] = [
     createdLabel: "Featured Appearance",
     permalinkUrl: ULTIMATE_PATH_FB_URL,
     thumbnail: PODCAST_THUMBNAIL,
+    mediaType: "video",
+    attachedLink: {
+      label: "Watch Soulful Moms of India Interview",
+      url: "https://youtu.be/2B01dacOGwM",
+    },
   },
   {
     id: "tup-fb-consultation-space",
@@ -141,6 +141,7 @@ export const CURATED_FACEBOOK_POSTS: readonly CuratedFacebookPost[] = [
     createdLabel: "Consultation Space",
     permalinkUrl: ULTIMATE_PATH_FB_URL,
     thumbnail: ARCHANA_CONSULTATION_DESK,
+    mediaType: "photo",
   },
   {
     id: "tup-fb-card-spread",
@@ -150,5 +151,34 @@ export const CURATED_FACEBOOK_POSTS: readonly CuratedFacebookPost[] = [
     createdLabel: "Tarot Reflections",
     permalinkUrl: ULTIMATE_PATH_FB_URL,
     thumbnail: TAROT_READING,
+    mediaType: "link",
+    attachedLink: {
+      label: "Explore Tarot Consultations",
+      url: "/consultations",
+    },
+  },
+  {
+    id: "tup-fb-celestial-altar",
+    title: "Sacred Geometry & Lotus Meditation",
+    message:
+      "Glimpses from consultations weaving calm introspection, crystal energy, and intuitive balance at The Ultimate Path.",
+    createdLabel: "Mindful Practice",
+    permalinkUrl: ULTIMATE_PATH_FB_URL,
+    thumbnail: TAROT_CELESTIAL_ALTAR,
+    mediaType: "photo",
+  },
+  {
+    id: "tup-fb-crystals-practice",
+    title: "Holistic Consultations — Online & Offline",
+    message:
+      "Reach out at +91 90769 77905, +91 80526 23615, or by email to schedule an online or in-person session in Gorakhnath, Gorakhpur - 273015.",
+    createdLabel: "Consultations",
+    permalinkUrl: ULTIMATE_PATH_FB_URL,
+    thumbnail: TAROT_CRYSTALS,
+    mediaType: "link",
+    attachedLink: {
+      label: "Send a Consultation Enquiry",
+      url: "/connect",
+    },
   },
 ];

@@ -71,26 +71,36 @@ describe("Phase 2: SiteHeader and MobileNavigation", () => {
 });
 
 describe("Phase 2: SiteFooter contact, social, and disclaimer rules", () => {
-  it("renders verified tel: links, zero unconfirmed WhatsApp links, distinct Facebook labels, and disclaimer", async () => {
+  it("renders confirmed WhatsApp CTA, tel: fallback, public email, distinct Facebook labels, and disclaimer", async () => {
     const { SiteFooter } = await import("@/components/layout/site-footer");
     render(<SiteFooter />);
 
     const footer = screen.getByRole("contentinfo");
 
-    const phone1 = within(footer).getByRole("link", {
+    expect(
+      within(footer).getByRole("heading", { name: /^explore$/i }),
+    ).toBeInTheDocument();
+    expect(
+      within(footer).queryByRole("heading", { name: /^pages$/i }),
+    ).toBeNull();
+    expect(
+      within(footer).getByText(/Gorakhnath, Gorakhpur - 273015/i),
+    ).toBeInTheDocument();
+
+    const whatsappPhone = within(footer).getByRole("link", {
       name: /\+91 90769 77905/i,
     });
-    const phone2 = within(footer).getByRole("link", {
+    const callPhone = within(footer).getByRole("link", {
       name: /\+91 80526 23615/i,
     });
-    expect(phone1).toHaveAttribute("href", "tel:+919076977905");
-    expect(phone2).toHaveAttribute("href", "tel:+918052623615");
-
-    // No WhatsApp CTA until owner confirms which number supports WhatsApp
-    const allLinks = within(footer).getAllByRole("link");
-    for (const link of allLinks) {
-      expect(link.getAttribute("href")).not.toMatch(/wa\.me|whatsapp/i);
-    }
+    expect(whatsappPhone.textContent?.trim()).toBe("+91 90769 77905");
+    expect(callPhone.textContent?.trim()).toBe("+91 80526 23615");
+    const emailLink = within(footer).getByRole("link", {
+      name: /jaidevarchana1@gmail\.com/i,
+    });
+    expect(whatsappPhone).toHaveAttribute("href", "https://wa.me/919076977905");
+    expect(callPhone).toHaveAttribute("href", "tel:+918052623615");
+    expect(emailLink).toHaveAttribute("href", "mailto:jaidevarchana1@gmail.com");
 
     // All 4 official social destinations distinctly labelled
     expect(
@@ -117,8 +127,8 @@ describe("Phase 2: SiteFooter contact, social, and disclaimer rules", () => {
     ).toHaveAttribute("href", "/disclaimer");
 
     expect(
-      within(footer).getByText(/not a substitute for qualified medical/i),
-    ).toBeInTheDocument();
+      within(footer).queryByText(/not a substitute for qualified medical/i),
+    ).toBeNull();
   });
 });
 
@@ -157,10 +167,12 @@ describe("Phase 2: Homepage content and structure", () => {
 
     const headings = screen.getAllByRole("heading", { level: 1 });
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent(/clarity for the path ahead/i);
+    expect(headings[0]).toHaveTextContent(
+      /Discover Yourself\. Heal Within\. Transform Your Life\./i,
+    );
 
     const portrait = screen.getAllByRole("img", { name: /archana mahajan/i })[0];
-    expect(portrait.getAttribute("src")).toContain("archana-mahajan.webp");
+    expect(portrait.getAttribute("src")).toMatch(/archana-.*\.webp/);
 
     const poster = screen.getByRole("img", {
       name: /printed signboard/i,
@@ -181,9 +193,11 @@ describe("Phase 2: Homepage content and structure", () => {
     // Confirmed consultation guidance without fabricated prices or unconfirmed numerology booking
     expect(container.textContent).not.toMatch(/₹|\$\d+|per session|book numerology/i);
 
-    // Nature and community teaser stays high-level with no invented NGO name
+    // Nature and community section present
     expect(
-      screen.getByRole("heading", { name: /beyond the cards/i }),
+      screen.getByRole("heading", {
+        name: /Beyond Spirituality .* A Heart for Humanity/i,
+      }),
     ).toBeInTheDocument();
 
     // FAQ preview items present

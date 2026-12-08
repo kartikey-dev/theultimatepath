@@ -105,6 +105,16 @@ Also target Lighthouse mobile performance ≥ 90 on the representative pages, wh
 - Keep business identity, public address, phone numbers, and social profiles consistent. Do not fabricate opening hours, street address, ratings, or review markup.
 - Treat GEO as entity clarity, factual completeness, direct answers, consistent profiles, and crawlable content. Never promise AI citations or rankings.
 
+## Client Revision 03 Overrides (2026-12-03)
+
+- Work from feature branch created from `origin/development` (`feat/client-content-celestial-theme`); never push to `main` or deploy without explicit approval.
+- Client copy in `docs/CLIENT_CONTENT_SOURCE_OF_TRUTH.md` supersedes earlier draft prose in `lib/content.ts` and `docs/CONTENT_BRIEF.md`.
+- Visual direction: Celestial ink (`#130D1B`), plum (`#2A1738`), violet (`#6B3B78`), lotus pink (`#B85B91`), antique gold (`#D5AE62`), and warm ivory (`#F6EFE3`) per `docs/BRAND_TOKENS.md`. Maintain WCAG AA/AAA text contrast.
+- Keep `TAROT_DISCLAIMER`, `components/shared/disclaimer.tsx`, and `app/disclaimer/page.tsx` byte-for-byte unchanged.
+- Do not enable `wa.me` WhatsApp CTAs or publish `jaidevarchana1@gmail.com` until the owner confirms which numbers are WhatsApp-enabled and approves email spelling/publication (`whatsappConfirmed: false`).
+- Keep `/privacy` clearly marked as pending client policy approval without fabricating legal text.
+- Preserve SEO/GEO modules cleanly without rebuilding; update only metadata/image paths affected by asset changes.
+
 ## Delivery discipline
 
 - Work in the phases in `docs/IMPLEMENTATION_PLAN.md`. Do not silently skip a phase.

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 
 describe("Phase 11: Media thumbnails USP & Tarot cards showcase", () => {
   it("registers the Soulful Moms podcast WebP thumbnail in ASSET_MANIFEST and renders it inside LazyVideo", async () => {
@@ -56,13 +55,12 @@ describe("Phase 11: Media thumbnails USP & Tarot cards showcase", () => {
 
     expect(container.querySelectorAll("iframe")).toHaveLength(0);
 
-    // Shows curated The Ultimate Path Facebook Page posts with title & thumbnail, and excludes Personal Profile on /media
+    // Excludes Personal Profile on /media and renders individual official Facebook post cards without whole-page page.php iframe
     expect(screen.queryByText(/^Personal Profile$/i)).not.toBeInTheDocument();
     expect(
-      screen.getByRole("heading", {
-        name: /Tarot Guidance for Quiet Clarity/i,
-      }),
-    ).toBeInTheDocument();
+      screen.getAllByRole("button", { name: /load meta embedded post/i })
+        .length,
+    ).toBeGreaterThanOrEqual(6);
 
     const imgs = screen.getAllByRole("img");
     const srcs = imgs.map((img) => decodeURIComponent(img.getAttribute("src") ?? ""));
@@ -71,21 +69,14 @@ describe("Phase 11: Media thumbnails USP & Tarot cards showcase", () => {
       srcs.some((s) => s.includes("soulful-moms-podcast-thumb.webp")),
     ).toBe(true);
     expect(
-      srcs.some((s) => s.includes("i.ytimg.com/vi_webp/cATa2rVxRG4/hqdefault.webp")),
-    ).toBe(true);
+      container.querySelector('#youtube lite-youtube[videoid="cATa2rVxRG4"]'),
+    ).not.toBeNull();
     expect(
-      srcs.some((s) => s.includes("archana-reading-cards.webp")),
-    ).toBe(true);
-    expect(
-      srcs.some((s) => s.includes("archana-consultation-desk.webp")),
-    ).toBe(true);
-    expect(
-      srcs.some((s) => s.includes("tarot-cards-crystals.webp")),
+      srcs.some((s) => s.includes("the-ultimate-path-logo.webp")),
     ).toBe(true);
   });
 
-  it("showcases tarot cards interactively and explains what tarot is and how it impacts us", async () => {
-    const user = userEvent.setup();
+  it("renders How Does Tarot Help You section cleanly without card-by-card breakdown or How Tarot Impacts Us", async () => {
     const { TarotShowcaseSection } = await import(
       "@/components/tarot/tarot-showcase"
     );
@@ -93,43 +84,22 @@ describe("Phase 11: Media thumbnails USP & Tarot cards showcase", () => {
     const { container } = render(<TarotShowcaseSection />);
 
     expect(
-      screen.getByRole("heading", { name: /what tarot cards are/i }),
+      screen.getByRole("heading", { name: /How Does Tarot Help You\?/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/78-card deck/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Major Arcana/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/Minor Arcana/i).length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.queryByRole("heading", { name: /how tarot impacts us/i }),
+    ).toBeNull();
+    expect(screen.getByText(/Gain Clarity:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tarot Is Guidance, Not Fate/i)).toBeInTheDocument();
 
-    const cardImgs = container.querySelectorAll("img");
-    const cardSrcs = Array.from(cardImgs).map((img) =>
+    const imgs = container.querySelectorAll("img");
+    const srcs = Array.from(imgs).map((img) =>
       decodeURIComponent(img.getAttribute("src") ?? ""),
     );
-    expect(cardSrcs.some((s) => s.includes("card-the-star.webp"))).toBe(true);
-    expect(cardSrcs.some((s) => s.includes("card-high-priestess.webp"))).toBe(
-      true,
-    );
-    expect(cardSrcs.some((s) => s.includes("card-two-of-pentacles.webp"))).toBe(
-      true,
-    );
-    expect(cardSrcs.some((s) => s.includes("card-six-of-swords.webp"))).toBe(
-      true,
-    );
-
-    expect(
-      screen.getByRole("heading", { name: /how tarot impacts us/i }),
-    ).toBeInTheDocument();
-
-    const highPriestessBtn = screen.getByRole("button", {
-      name: /high priestess/i,
-    });
-    expect(highPriestessBtn).toHaveAttribute("aria-pressed", "false");
-    await user.click(highPriestessBtn);
-    expect(highPriestessBtn).toHaveAttribute("aria-pressed", "true");
-    expect(
-      screen.getByText(/quiet discernment before speaking or acting/i),
-    ).toBeInTheDocument();
+    expect(srcs.some((s) => s.includes("tarot-celestial-altar.webp"))).toBe(true);
   });
 
-  it("includes the tarot cards showcase on Home and Consultations pages", async () => {
+  it("includes the How Does Tarot Help You section on Home and Consultations pages", async () => {
     const [{ default: HomePage }, { default: ConsultationsPage }] =
       await Promise.all([
         import("@/app/page"),
@@ -138,13 +108,13 @@ describe("Phase 11: Media thumbnails USP & Tarot cards showcase", () => {
 
     const homeRender = render(<HomePage />);
     expect(
-      homeRender.getByRole("heading", { name: /what tarot cards are/i }),
+      homeRender.getByRole("heading", { name: /How Does Tarot Help You\?/i }),
     ).toBeInTheDocument();
     homeRender.unmount();
 
     render(<ConsultationsPage />);
     expect(
-      screen.getByRole("heading", { name: /what tarot cards are/i }),
+      screen.getByRole("heading", { name: /How Does Tarot Help You\?/i }),
     ).toBeInTheDocument();
   });
 });

@@ -4,6 +4,7 @@ export type AssetRole =
   | "consultation"
   | "community"
   | "tarot"
+  | "brand"
   | "og"
   | "social"
   | "reference";
@@ -19,6 +20,70 @@ export interface SiteAsset {
   readonly source: string;
 }
 
+export const OFFICIAL_LOGO: SiteAsset = {
+  id: "official-brand-logo",
+  src: "/images/brand/the-ultimate-path-logo.webp",
+  width: 900,
+  height: 600,
+  alt: "The Ultimate Path official pink lotus and gold emblem logo",
+  caption: "The Ultimate Path · Gorakhnath, Gorakhpur",
+  role: "brand",
+  source: "Client Google Drive official logo asset (converted to WebP)",
+};
+
+export const FAVICON_LOGO: SiteAsset = {
+  id: "favicon-brand-logo",
+  src: "/images/brand/favicon-logo.webp",
+  width: 512,
+  height: 512,
+  alt: "The Ultimate Path official square lotus emblem icon",
+  role: "brand",
+  source: "Square crop of official pink lotus emblem logo (WebP)",
+};
+
+export const LOTUS_SACRED_GEOMETRY: SiteAsset = {
+  id: "lotus-sacred-geometry-reference",
+  src: "/images/client-reference/lotus-sacred-geometry-reference.webp",
+  width: 720,
+  height: 930,
+  alt: "Luminous lotus blossom framed by antique-gold sacred geometry on deep celestial plum",
+  caption: "Sacred lotus & golden geometry",
+  role: "brand",
+  source: "Client-supplied Revision 03 visual direction reference (WebP)",
+};
+
+export const HERO_SACRED_LOTUS_BG: SiteAsset = {
+  id: "hero-sacred-lotus-bg",
+  src: "/images/hero/sacred-lotus-hero-bg.webp",
+  width: 1376,
+  height: 768,
+  alt: "Luminous rose-pink and champagne-gold sacred geometry lotus on deep obsidian-plum cosmos",
+  role: "hero",
+  source: "Custom sacred lotus hero backdrop matched to client reference artwork (WebP)",
+};
+
+export const ARCHANA_MAROON_PORTRAIT: SiteAsset = {
+  id: "archana-maroon-portrait",
+  src: "/images/archana/archana-maroon-portrait.webp",
+  width: 1086,
+  height: 1448,
+  alt: "Archana Mahajan smiling warmly in a burgundy and antique-gold bordered silk sari",
+  caption: "Archana Mahajan · Founder, The Ultimate Path",
+  role: "hero",
+  source: "Client Google Drive portrait photograph (converted to WebP)",
+};
+
+export const ARCHANA_BLUE_PORTRAIT: SiteAsset = {
+  id: "archana-blue-portrait",
+  src: "/images/archana/archana-blue-portrait.webp",
+  width: 675,
+  height: 728,
+  alt: "Archana Mahajan portrait wearing a royal blue and burgundy silk sari",
+  caption: "Archana Mahajan · Personal Practice",
+  role: "portrait",
+  source: "Client Google Drive portrait photograph (converted to WebP)",
+};
+
 export const ARCHANA_PORTRAIT: SiteAsset = {
   id: "archana-portrait",
   src: "/images/archana/archana-mahajan.webp",
@@ -26,7 +91,7 @@ export const ARCHANA_PORTRAIT: SiteAsset = {
   height: 1600,
   alt: "Archana Mahajan seated at her tarot reading table with cards spread before her",
   caption: "Archana Mahajan at her tarot reading table",
-  role: "hero",
+  role: "portrait",
   source: "Client-supplied portrait photograph (converted to WebP)",
 };
 
@@ -39,6 +104,17 @@ export const ARCHANA_LIFESTYLE_PORTRAIT: SiteAsset = {
   caption: "Warm portrait between consultations",
   role: "portrait",
   source: "Client-supplied personal portrait (converted to WebP)",
+};
+
+export const ARCHANA_PINK_SARI_READING: SiteAsset = {
+  id: "archana-pink-sari-reading",
+  src: "/images/archana/archana-pink-sari-reading.webp",
+  width: 768,
+  height: 1024,
+  alt: "Archana Mahajan in a pink and gold sari seated at her reading desk fanning tarot cards beside an illuminated tree and crystal arrangement",
+  caption: "Reading desk with tarot cards, crystals & warm light",
+  role: "consultation",
+  source: "Client-supplied consultation photograph (converted to WebP)",
 };
 
 export const ARCHANA_READING_CARDS: SiteAsset = {
@@ -72,6 +148,39 @@ export const ARCHANA_IN_SESSION: SiteAsset = {
   caption: "One-to-one reflective reading in session",
   role: "consultation",
   source: "Client-supplied consultation session photograph (converted to WebP)",
+};
+
+export const TAROT_CELESTIAL_ALTAR: SiteAsset = {
+  id: "tarot-celestial-altar",
+  src: "/images/tarot/tarot-celestial-altar.webp",
+  width: 1280,
+  height: 853,
+  alt: "Tarot cards spread before amethyst crystals, lotus candlelight, and golden celestial motifs",
+  caption: "Tarot reflection spread & healing crystals",
+  role: "tarot",
+  source: "Client Google Drive visual consultation artwork (converted to WebP)",
+};
+
+export const APARIGRAHA_CHILDRENS_DAY_GIFTS: SiteAsset = {
+  id: "aparigraha-childrens-day-gifts",
+  src: "/images/community/aparigraha-childrens-day-gifts.webp",
+  width: 960,
+  height: 1280,
+  alt: "Archana Mahajan smiling with children holding gift packs during Children's Day outreach",
+  caption: "Children's Day celebration — sharing stationery & sweets",
+  role: "community",
+  source: "Client Google Drive Children's Day outreach photo (14 Nov 2026, WebP)",
+};
+
+export const APARIGRAHA_CHILDRENS_DAY_GROUP: SiteAsset = {
+  id: "aparigraha-childrens-day-group",
+  src: "/images/community/aparigraha-childrens-day-group.webp",
+  width: 960,
+  height: 1280,
+  alt: "Archana Mahajan and volunteers gathered with children enjoying treats and celebration",
+  caption: "Children's Day smiles and shared joy with community volunteers",
+  role: "community",
+  source: "Client Google Drive Children's Day outreach photo (converted to WebP)",
 };
 
 export const APARIGRAHA_OUTREACH: SiteAsset = {
@@ -223,7 +332,117 @@ export const POSTER_REFERENCE: SiteAsset = {
   source: "Client-supplied brand signboard reference (retained for archive only)",
 };
 
+export const CARD_BG_AMETHYST_MANDALA: SiteAsset = {
+  id: "card-bg-amethyst-stardust",
+  src: "/images/cards/card-amethyst-stardust.webp",
+  width: 720,
+  height: 1073,
+  alt: "Amethyst crystals and warm champagne stardust on deep cosmic plum",
+  role: "tarot",
+  source: "Custom celestial 5-senses card texture (WebP)",
+};
+
+export const CARD_BG_LOTUS_PETALS: SiteAsset = {
+  id: "card-bg-lotus-candlelit",
+  src: "/images/cards/card-lotus-candlelit.webp",
+  width: 720,
+  height: 1073,
+  alt: "Candlelit glowing lotus petals against velvet dark plum cosmos",
+  role: "tarot",
+  source: "Custom celestial lotus card texture (WebP)",
+};
+
+export const CARD_BG_CELESTIAL_MOON: SiteAsset = {
+  id: "card-bg-moon-orbital",
+  src: "/images/cards/card-moon-orbital.webp",
+  width: 720,
+  height: 964,
+  alt: "Golden sacred moon phases and orbital rings over royal plum nebula",
+  role: "tarot",
+  source: "Custom Golden Universe lunar orbit texture (WebP)",
+};
+
+export const CARD_BG_GOLDEN_NEBULA: SiteAsset = {
+  id: "card-bg-amber-nebula",
+  src: "/images/cards/card-amber-nebula.webp",
+  width: 720,
+  height: 964,
+  alt: "Swirling amber-gold and rose-plum cosmic nebula clouds with stardust",
+  role: "tarot",
+  source: "Custom Golden Universe nebula texture (WebP)",
+};
+
+export const CARD_BG_CARINA_CLIFFS: SiteAsset = {
+  id: "card-bg-internet-carina-cliffs",
+  src: "/images/cards/card-internet-carina-cliffs.webp",
+  width: 720,
+  height: 416,
+  alt: "Golden cosmic cliffs of the Carina Nebula glittering with starlight (NASA Webb)",
+  role: "tarot",
+  source: "NASA / ESA / CSA / STScI JWST Carina Nebula Public Domain (WebP)",
+};
+
+export const CARD_BG_MYSTIC_MOUNTAIN: SiteAsset = {
+  id: "card-bg-internet-mystic-mountain",
+  src: "/images/cards/card-internet-mystic-mountain.webp",
+  width: 720,
+  height: 637,
+  alt: "Infrared cosmic spire of Mystic Mountain illuminated by golden stars (NASA Hubble)",
+  role: "tarot",
+  source: "NASA / ESA / M. Livio & Hubble 20th Anniversary Team Public Domain (WebP)",
+};
+
+export const CARD_BG_SACRED_LOTUS: SiteAsset = {
+  id: "card-bg-internet-sacred-lotus",
+  src: "/images/cards/card-internet-sacred-lotus.webp",
+  width: 720,
+  height: 480,
+  alt: "Radiant pink sacred lotus blossom emerging against dark tranquil shadow",
+  role: "tarot",
+  source: "Wikimedia Commons CC0 sacred lotus photograph (WebP)",
+};
+
+export const CARD_BG_AMETHYST_CLUSTER: SiteAsset = {
+  id: "card-bg-internet-amethyst-cluster",
+  src: "/images/cards/card-internet-amethyst-cluster.webp",
+  width: 720,
+  height: 480,
+  alt: "Faceted violet amethyst crystal cluster catching warm ambient highlights",
+  role: "tarot",
+  source: "Crystal Mountain Museum / Wikimedia Commons Public Domain (WebP)",
+};
+
+export const CARD_BG_PILLARS_STARS: SiteAsset = {
+  id: "card-bg-internet-pillars-stars",
+  src: "/images/cards/card-internet-pillars-stars.webp",
+  width: 640,
+  height: 599,
+  alt: "Pillars of Creation surrounded by golden starfield in deep cosmos (NASA Hubble)",
+  role: "tarot",
+  source: "NASA / ESA / Hubble Heritage Team Public Domain (WebP)",
+};
+
+export const CARD_BACKDROP_ASSETS: readonly SiteAsset[] = [
+  CARD_BG_CARINA_CLIFFS,
+  CARD_BG_LOTUS_PETALS,
+  CARD_BG_MYSTIC_MOUNTAIN,
+  CARD_BG_SACRED_LOTUS,
+  CARD_BG_AMETHYST_MANDALA,
+  CARD_BG_PILLARS_STARS,
+  CARD_BG_CELESTIAL_MOON,
+  CARD_BG_AMETHYST_CLUSTER,
+  CARD_BG_GOLDEN_NEBULA,
+];
+
+export function getCardBackdrop(index: number): SiteAsset {
+  const safeIdx =
+    ((index % CARD_BACKDROP_ASSETS.length) + CARD_BACKDROP_ASSETS.length) %
+    CARD_BACKDROP_ASSETS.length;
+  return CARD_BACKDROP_ASSETS[safeIdx];
+}
+
 export const ARCHANA_GALLERY_ASSETS: readonly SiteAsset[] = [
+  ARCHANA_PINK_SARI_READING,
   ARCHANA_LIFESTYLE_PORTRAIT,
   ARCHANA_READING_CARDS,
   ARCHANA_CONSULTATION_DESK,
@@ -231,7 +450,8 @@ export const ARCHANA_GALLERY_ASSETS: readonly SiteAsset[] = [
 ];
 
 export const COMMUNITY_GALLERY_ASSETS: readonly SiteAsset[] = [
-  APARIGRAHA_OUTREACH,
+  APARIGRAHA_CHILDRENS_DAY_GIFTS,
+  APARIGRAHA_CHILDRENS_DAY_GROUP,
   APARIGRAHA_DISTRIBUTION,
   APARIGRAHA_GROUP,
   APARIGRAHA_VOLUNTEERS,
@@ -239,11 +459,21 @@ export const COMMUNITY_GALLERY_ASSETS: readonly SiteAsset[] = [
 ];
 
 export const ASSET_MANIFEST: readonly SiteAsset[] = [
+  OFFICIAL_LOGO,
+  FAVICON_LOGO,
+  LOTUS_SACRED_GEOMETRY,
+  HERO_SACRED_LOTUS_BG,
+  ARCHANA_MAROON_PORTRAIT,
+  ARCHANA_BLUE_PORTRAIT,
   ARCHANA_PORTRAIT,
   ARCHANA_LIFESTYLE_PORTRAIT,
+  ARCHANA_PINK_SARI_READING,
   ARCHANA_READING_CARDS,
   ARCHANA_CONSULTATION_DESK,
   ARCHANA_IN_SESSION,
+  TAROT_CELESTIAL_ALTAR,
+  APARIGRAHA_CHILDRENS_DAY_GIFTS,
+  APARIGRAHA_CHILDRENS_DAY_GROUP,
   APARIGRAHA_OUTREACH,
   APARIGRAHA_DISTRIBUTION,
   APARIGRAHA_GROUP,
@@ -258,4 +488,5 @@ export const ASSET_MANIFEST: readonly SiteAsset[] = [
   OG_IMAGE,
   POSTER_REFERENCE,
   PODCAST_THUMBNAIL,
+  ...CARD_BACKDROP_ASSETS,
 ];

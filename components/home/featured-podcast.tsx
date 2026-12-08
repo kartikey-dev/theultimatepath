@@ -1,17 +1,15 @@
 import Link from "next/link";
-import { CelestialOrbit } from "@/components/graphics/celestial-orbit";
 import { LazyVideo } from "@/components/media/lazy-video";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { FEATURED_PODCAST } from "@/lib/media";
 
 export function FeaturedPodcastSection() {
   return (
-    <section className="editorial-band editorial-band--forest editorial-band--celestial">
-      <CelestialOrbit tone="night" className="podcast-orbit" />
+    <section className="editorial-band editorial-band--ivory">
       <div className="container podcast-grid">
         <div className="podcast-grid__copy">
           <SectionHeading
-            eyebrow={`04 · ${FEATURED_PODCAST.badge}`}
+            eyebrow={FEATURED_PODCAST.badge}
             heading={FEATURED_PODCAST.title}
           />
           <p className="podcast-grid__meta">

@@ -24,9 +24,9 @@ export const metadata: Metadata = {
 
 export default async function MediaPage() {
   const [youtubeVideos, instagramItems, facebookPosts] = await Promise.all([
-    getLatestYouTubeVideos(4),
+    getLatestYouTubeVideos(6),
     getLatestInstagramItems(6),
-    getLatestFacebookPosts(4),
+    getLatestFacebookPosts(6),
   ]);
 
   return (

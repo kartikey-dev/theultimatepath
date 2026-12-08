@@ -20,10 +20,11 @@ describe("Phase 4: Consultations page", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/share what brings you here/i)).toBeInTheDocument();
 
-    // Ethical boundaries & no unconfirmed pricing, duration, or numerology service claims
+    // Scope & Ethics section removed per client request; zero unconfirmed pricing/claims
     expect(
-      screen.getByRole("heading", { name: /what tarot can and cannot offer/i }),
-    ).toBeInTheDocument();
+      screen.queryByRole("heading", { name: /what tarot can and cannot offer/i }),
+    ).toBeNull();
+    expect(container.textContent).not.toMatch(/scope & ethics/i);
     expect(container.textContent).not.toMatch(
       /₹|\$\d+|per session|book numerology|100% accurate|guaranteed outcome/i,
     );
@@ -37,38 +38,48 @@ describe("Phase 4: Consultations page", () => {
     await user.click(firstFaqBtn);
     expect(firstFaqBtn).toHaveAttribute("aria-expanded", "true");
 
-    // Prominent tel: enquiry links and disclaimer
+    // Prominent CTA links; inline disclaimer section kept on /disclaimer only
     expect(
       screen.getAllByRole("link", { name: /\+91 90769 77905/i }).length,
     ).toBeGreaterThanOrEqual(1);
     expect(
-      screen.getByRole("complementary", {
+      screen.queryByRole("complementary", {
         name: /consultation scope and reflection notice/i,
       }),
-    ).toBeInTheDocument();
+    ).toBeNull();
   });
 });
 
 describe("Phase 4: Connect, Privacy, and Disclaimer pages", () => {
-  it("renders Connect page with verified tel: links, zero unconfirmed WhatsApp CTAs, location, and distinct social profiles", async () => {
+  it("renders Connect page with WhatsApp CTA (+91 90769 77905), fallback Call (+91 80526 23615), public email, location, and distinct social profiles", async () => {
     const { default: ConnectPage } = await import("@/app/connect/page");
     const { container } = render(<ConnectPage />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    const primaryPhoneLink = screen.getAllByRole("link", {
+      name: /\+91 90769 77905/i,
+    })[0];
+    expect(primaryPhoneLink).toHaveAttribute("href", "https://wa.me/919076977905");
+    expect(primaryPhoneLink.textContent?.trim()).toBe("+91 90769 77905");
+    const secondaryPhoneLink = screen.getAllByRole("link", {
+      name: /\+91 80526 23615/i,
+    })[0];
+    expect(secondaryPhoneLink).toHaveAttribute("href", "tel:+918052623615");
+    expect(secondaryPhoneLink.textContent?.trim()).toBe("+91 80526 23615");
     expect(
-      screen.getAllByRole("link", { name: /\+91 90769 77905/i })[0],
-    ).toHaveAttribute("href", "tel:+919076977905");
-    expect(
-      screen.getAllByRole("link", { name: /\+91 80526 23615/i })[0],
-    ).toHaveAttribute("href", "tel:+918052623615");
+      screen.getAllByRole("link", { name: /jaidevarchana1@gmail\.com/i })[0],
+    ).toHaveAttribute("href", "mailto:jaidevarchana1@gmail.com");
 
-    const links = screen.getAllByRole("link");
-    for (const link of links) {
-      expect(link.getAttribute("href")).not.toMatch(/wa\.me|whatsapp/i);
+    const waLinks = screen
+      .getAllByRole("link")
+      .filter((link) => /wa\.me/i.test(link.getAttribute("href") ?? ""));
+    expect(waLinks.length).toBeGreaterThanOrEqual(1);
+    for (const waLink of waLinks) {
+      expect(waLink.getAttribute("href")).toBe("https://wa.me/919076977905");
     }
 
     expect(
-      screen.getByText(/Gorakhnath Road, Gorakhpur, Uttar Pradesh/i),
+      screen.getByText(/Gorakhnath, Gorakhpur - 273015/i),
     ).toBeInTheDocument();
     const poster = screen.getByRole("img", { name: /printed signboard/i });
     expect(poster.getAttribute("src")).toContain(
@@ -84,6 +95,11 @@ describe("Phase 4: Connect, Privacy, and Disclaimer pages", () => {
       "https://www.facebook.com/people/The-Ultimate-Path/61552959415479/",
     );
     expect(container.querySelector("form")).not.toBeNull();
+    expect(
+      screen.queryByRole("complementary", {
+        name: /consultation scope and reflection notice/i,
+      }),
+    ).toBeNull();
   });
 
   it("renders Privacy and Disclaimer pages cleanly", async () => {

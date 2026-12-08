@@ -9,6 +9,7 @@ export interface PhoneContact {
   readonly href: `tel:${string}`;
   readonly callConfirmed: boolean;
   readonly whatsappConfirmed: boolean;
+  readonly whatsappHref?: `https://wa.me/${string}`;
 }
 
 export interface SocialProfile {
@@ -25,8 +26,10 @@ export const SITE_CONFIG = {
   fullBrandTitle: "The Ultimate Path by Archana Mahajan",
   tagline: "Personal tarot readings · Gorakhpur",
   siteUrl: "https://theultimatepath.vercel.app",
-  locationSummary: "Gorakhnath Road, Gorakhpur, Uttar Pradesh",
+  locationSummary: "Gorakhnath, Gorakhpur - 273015",
   city: "Gorakhpur",
+  publicEmail: "jaidevarchana1@gmail.com",
+  emailHref: "mailto:jaidevarchana1@gmail.com",
   copyrightYear: 2026,
   developerCredit: {
     label: "Navaroha",
@@ -52,7 +55,8 @@ export const PHONE_CONTACTS: readonly PhoneContact[] = [
     display: "+91 90769 77905",
     href: "tel:+919076977905",
     callConfirmed: true,
-    whatsappConfirmed: false,
+    whatsappConfirmed: true,
+    whatsappHref: "https://wa.me/919076977905",
   },
   {
     id: "secondary",
@@ -62,6 +66,20 @@ export const PHONE_CONTACTS: readonly PhoneContact[] = [
     whatsappConfirmed: false,
   },
 ];
+
+export function getPhoneCtaHref(phone: PhoneContact): string {
+  return phone.whatsappConfirmed && phone.whatsappHref
+    ? phone.whatsappHref
+    : phone.href;
+}
+
+export function getPhoneCtaLabel(phone: PhoneContact): string {
+  return phone.display;
+}
+
+export function isExternalPhoneCta(phone: PhoneContact): boolean {
+  return Boolean(phone.whatsappConfirmed && phone.whatsappHref);
+}
 
 export const SOCIAL_PROFILES: readonly SocialProfile[] = [
   {

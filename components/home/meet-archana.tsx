@@ -30,7 +30,9 @@ export function MeetArchanaSection() {
             eyebrow={meetArchana.eyebrow}
             heading={meetArchana.heading}
           />
-          <p>{meetArchana.copy}</p>
+          {meetArchana.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
           <p>
             <Link href={meetArchana.ctaHref} className="btn btn-secondary">
               {meetArchana.ctaLabel}

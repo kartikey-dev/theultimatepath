@@ -13,16 +13,15 @@ describe("Phase 3: About Archana page", () => {
     expect(h1s[0]).toHaveTextContent(/archana mahajan/i);
 
     const portrait = screen.getAllByRole("img", { name: /archana mahajan/i })[0];
-    expect(portrait.getAttribute("src")).toContain("archana-mahajan.webp");
+    expect(portrait.getAttribute("src")).toMatch(/archana-.*\.webp/);
 
-    // Approach & ethical framing
-    expect(screen.getByText(/reflective approach/i)).toBeInTheDocument();
+    // Biography & philosophy
+    expect(
+      screen.getByText(/A Journey of Purpose, Compassion & Positive Change/i),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /listening first, with clear boundaries/i }),
     ).toBeInTheDocument();
-    expect(
-      screen.getAllByText(/decisions remain your own/i).length,
-    ).toBeGreaterThanOrEqual(1);
 
     // Public voice & featured collaboration
     expect(
@@ -31,7 +30,7 @@ describe("Phase 3: About Archana page", () => {
 
     // Nature and community section with #values anchor
     const valuesHeading = screen.getByRole("heading", {
-      name: /nature and community/i,
+      name: /Beyond Spirituality/i,
     });
     expect(valuesHeading.closest("section")).toHaveAttribute("id", "values");
 
@@ -40,7 +39,7 @@ describe("Phase 3: About Archana page", () => {
       /years of experience|certified by|100% accurate|guaranteed future|guaranteed healing|guaranteed result/i,
     );
 
-    // Navigation to consultations & connect + disclaimer
+    // Navigation to consultations & connect; inline disclaimer section moved solely to /disclaimer page + footer link
     expect(
       screen.getByRole("link", { name: /explore consultations/i }),
     ).toHaveAttribute("href", "/consultations");
@@ -48,9 +47,9 @@ describe("Phase 3: About Archana page", () => {
       screen.getByRole("link", { name: /connect with archana/i }),
     ).toHaveAttribute("href", "/connect");
     expect(
-      screen.getByRole("complementary", {
+      screen.queryByRole("complementary", {
         name: /consultation scope and reflection notice/i,
       }),
-    ).toBeInTheDocument();
+    ).toBeNull();
   });
 });

@@ -11,6 +11,7 @@ interface LazyVideoProps {
   watchUrl: string;
   thumbnailSrc?: string;
   thumbnailAlt?: string;
+  playLabel?: string;
 }
 
 export function LazyVideo({
@@ -20,6 +21,7 @@ export function LazyVideo({
   watchUrl,
   thumbnailSrc,
   thumbnailAlt,
+  playLabel = "Play featured video",
 }: LazyVideoProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const resolvedThumb =
@@ -64,7 +66,7 @@ export function LazyVideo({
                 className="btn btn-primary"
                 onClick={() => setIsLoaded(true)}
               >
-                <span aria-hidden="true">▶</span> Play featured video
+                <span aria-hidden="true">▶</span> {playLabel}
               </button>
             </div>
           </div>
