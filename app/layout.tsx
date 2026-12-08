@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: OG_IMAGE.src,
+        url: `${OG_IMAGE.src}?v=2`,
         width: OG_IMAGE.width,
         height: OG_IMAGE.height,
         alt: OG_IMAGE.alt,
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     title: "The Ultimate Path — Tarot Readings by Archana Mahajan",
     description:
       "Personal tarot readings with Archana Mahajan at The Ultimate Path, Gorakhnath, Gorakhpur - 273015.",
-    images: [OG_IMAGE.src],
+    images: [`${OG_IMAGE.src}?v=2`],
   },
 };
 
